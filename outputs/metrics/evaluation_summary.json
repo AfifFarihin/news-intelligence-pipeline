@@ -1,0 +1,43 @@
+{
+  "selection_rule": "Highest validation macro F1; accuracy and model name break exact ties. Only the selected winner is evaluated on the official test split.",
+  "selected_model": "sgd_log_loss",
+  "selected_parameters": {
+    "tfidf__max_features": 80000,
+    "tfidf__min_df": 2,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ],
+    "tfidf__strip_accents": "unicode",
+    "tfidf__sublinear_tf": true,
+    "model__loss": "log_loss",
+    "model__alpha": 1e-05,
+    "model__average": true,
+    "model__max_iter": 30,
+    "model__tol": 0.001,
+    "model__random_state": 42
+  },
+  "model_version": "sgd_log_loss-20395879-5bb8fbd1",
+  "dataset_sha256": "2039587969f4877db806abd6a6da5eb8f8e45ecc40dad119005caea6130d51d4",
+  "rows": {
+    "development": 108000,
+    "validation": 12000,
+    "official_test": 7600
+  },
+  "test_metrics": {
+    "accuracy": 0.9161842105263158,
+    "macro_f1": 0.9159462312213097
+  },
+  "operational_profile": {
+    "final_fit_seconds": 20.618078600004083,
+    "test_prediction_seconds": 0.6228438999969512,
+    "test_articles_per_second": 12202.09429688113,
+    "artifact_size_bytes": 8367611
+  },
+  "coursework_reference": {
+    "selected_model": "Scheduled Multi-Kernel Text CNN",
+    "test_macro_f1": 0.917092,
+    "purpose": "Historical deep-learning benchmark; not the deployed artifact."
+  },
+  "data_terms": "The supplied AG News documentation limits use to research and other non-commercial activity. Raw data and trained weights are not published."
+}

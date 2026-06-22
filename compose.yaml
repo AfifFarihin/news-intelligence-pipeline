@@ -1,0 +1,39 @@
+services:
+  api:
+    build: .
+    command: uvicorn news_intelligence.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/warehouse:/app/data/warehouse:ro
+      - ./outputs/models:/app/outputs/models:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build: .
+    command: streamlit run demo/app.py --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data/warehouse:/app/data/warehouse:ro
+      - ./outputs/models:/app/outputs/models:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+  pipeline:
+    build: .
+    command: news-intelligence orchestrate
+    profiles:
+      - pipeline
+    volumes:
+      - ./data/warehouse:/app/data/warehouse
+      - ./outputs/models:/app/outputs/models:ro

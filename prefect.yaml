@@ -1,0 +1,11 @@
+name: news-intelligence-pipeline
+prefect-version: 3.7.5
+
+deployments:
+  - name: hourly-news-ingestion
+    entrypoint: src/news_intelligence/flow.py:news_intelligence_flow
+    description: Collect, classify, store, and aggregate configured RSS metadata.
+    schedules:
+      - cron: "0 * * * *"
+        timezone: Asia/Kuala_Lumpur
+        active: true

@@ -1,0 +1,39 @@
+version: 2.1
+
+jobs:
+  quality-gate:
+    docker:
+      - image: cimg/python:3.11
+    resource_class: medium
+    environment:
+      UV_LINK_MODE: copy
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - uv-v1-{{ checksum "uv.lock" }}
+            - uv-v1-
+      - run:
+          name: Install uv
+          command: pip install --disable-pip-version-check uv==0.11.23
+      - run:
+          name: Install locked environment
+          command: uv sync --frozen --extra api --extra demo --group dev
+      - save_cache:
+          key: uv-v1-{{ checksum "uv.lock" }}
+          paths:
+            - ~/.cache/uv
+      - run:
+          name: Lint
+          command: uv run ruff check src tests demo
+      - run:
+          name: Test offline pipeline
+          command: uv run pytest -q
+      - run:
+          name: Audit dependencies
+          command: uv run pip-audit --skip-editable
+
+workflows:
+  verify:
+    jobs:
+      - quality-gate

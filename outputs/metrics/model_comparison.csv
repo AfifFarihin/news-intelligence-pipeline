@@ -1,0 +1,3 @@
+model,validation_accuracy,validation_macro_f1,validation_fit_seconds
+sgd_log_loss,0.9228333333333333,0.9226434480757777,18.614224200005992
+complement_naive_bayes,0.9136666666666666,0.9132666755586266,15.369851900002686

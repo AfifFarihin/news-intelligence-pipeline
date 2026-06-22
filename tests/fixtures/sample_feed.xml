@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Synthetic Portfolio News</title>
+    <link>https://example.com/news</link>
+    <description>Original synthetic test data.</description>
+    <item>
+      <title>Leaders agree to new international aid package</title>
+      <description><![CDATA[<p>Diplomats met to discuss cooperation between several countries.</p>]]></description>
+      <link>https://example.com/world/aid?utm_source=fixture</link>
+      <pubDate>Sun, 21 Jun 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>City wins championship after late goal</title>
+      <description>The team completed an unbeaten tournament run.</description>
+      <link>https://example.com/sport/final</link>
+      <pubDate>Sun, 21 Jun 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Central bank holds interest rates steady</title>
+      <description>Markets reacted to the latest economic forecast.</description>
+      <link>https://example.com/business/rates</link>
+      <pubDate>Sun, 21 Jun 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>New processor accelerates artificial intelligence</title>
+      <description>A semiconductor company announced its latest computing platform.</description>
+      <link>https://example.com/technology/chip</link>
+      <pubDate>Sun, 21 Jun 2026 13:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

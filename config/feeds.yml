@@ -1,0 +1,13 @@
+feeds:
+  - name: BBC World
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    expected_topic: World
+  - name: BBC Sport
+    url: https://feeds.bbci.co.uk/sport/rss.xml
+    expected_topic: Sports
+  - name: BBC Business
+    url: https://feeds.bbci.co.uk/news/business/rss.xml
+    expected_topic: Business
+  - name: BBC Technology
+    url: https://feeds.bbci.co.uk/news/technology/rss.xml
+    expected_topic: Sci/Tech
