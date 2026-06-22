@@ -3,7 +3,7 @@ services:
     build: .
     command: uvicorn news_intelligence.api:app --host 0.0.0.0 --port 8000
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data/warehouse:/app/data/warehouse:ro
       - ./outputs/models:/app/outputs/models:ro
@@ -21,7 +21,7 @@ services:
     build: .
     command: streamlit run demo/app.py --server.address 0.0.0.0
     ports:
-      - "8501:8501"
+      - "127.0.0.1:8501:8501"
     volumes:
       - ./data/warehouse:/app/data/warehouse:ro
       - ./outputs/models:/app/outputs/models:ro
@@ -34,6 +34,9 @@ services:
     command: news-intelligence orchestrate
     profiles:
       - pipeline
+    environment:
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      PREFECT_SERVER_EPHEMERAL_STARTUP_TIMEOUT_SECONDS: "120"
     volumes:
       - ./data/warehouse:/app/data/warehouse
       - ./outputs/models:/app/outputs/models:ro
